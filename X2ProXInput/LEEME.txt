@@ -1,10 +1,25 @@
-﻿X2ProXInput 1.1.0 - GameSir X2 Pro como mando de Xbox en Windows
+X2ProXInput 1.1.0 - GameSir X2 Pro como mando de Xbox en Windows
 =================================================================
 
-Qué hace: el portátil ve tu GameSir X2 Pro (conectado por USB-C) como un
-mando "genérico", y muchos juegos solo entienden mandos de Xbox (XInput).
-Este programa lee el X2 Pro y crea un mando de Xbox 360 virtual que sí
-detectan los juegos. Tu mando Xbox Wireless por Bluetooth no se toca.
+Qué hace: el portátil ve tu GameSir X2 Pro como un mando "genérico", y
+muchos juegos solo entienden mandos de Xbox (XInput). Este programa lee el
+X2 Pro y crea un mando de Xbox 360 virtual que sí detectan los juegos. Tu
+mando Xbox Wireless por Bluetooth no se toca.
+
+CÓMO CONECTAR EL MANDO  <-- IMPORTANTE
+--------------------------------------
+El X2 Pro se conecta al PC por el conector USB-C MACHO del mando: el mismo
+conector que se mete en el móvil cuando enganchas el GameSir al teléfono.
+NO se usa el puerto USB-C hembra del mando.
+
+  GameSir X2 Pro  --[ USB-C macho del mando ]-->  cable  -->  PC
+
+- Necesitas un cable o adaptador que entre en ese conector macho: USB-C
+  hembra a USB-A macho (lo normal en un portátil), o USB-C a USB-C si tu
+  PC tiene ese puerto.
+- Conecta el mando con el cable antes de abrir el juego.
+- El mando tiene que estar en modo USB/PC, no emparejado por Bluetooth.
+- Si conectas el cable al puerto hembra del mando, el programa no lo verá.
 
 PASO 1 (solo una vez): instalar el driver ViGEmBus
 --------------------------------------------------
@@ -78,6 +93,9 @@ En "HidHide Configuration Client":
 
 Problemas comunes
 -----------------
+- ESTADO.bat dice "GameSir X2 Pro no conectado": revisa que el cable esté
+  en el conector USB-C macho del mando (el que se mete en el móvil), no en
+  el puerto hembra, y que el mando esté en modo USB/PC.
 - ESTADO.bat dice "no está instalado el driver ViGEmBus": haz el PASO 1 y
   reinicia. El servicio lo detecta solo, no hay que reinstalar nada.
 - "Otro programa lo tiene bloqueado": cierra Steam, DS4Windows, reWASD,
