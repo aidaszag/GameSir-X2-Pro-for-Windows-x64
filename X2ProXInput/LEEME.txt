@@ -46,6 +46,19 @@ PASO 2 (una única vez): instalar como servicio  <-- RECOMENDADO
    Windows, sin interfaz visible. Conecte el mando y comience la partida.
    Es posible desconectar y reconectar el mando en cualquier momento.
 
+¿Se puede borrar la carpeta desde la que se instaló?
+----------------------------------------------------
+Sí. Durante la instalación, el programa se copia a
+C:\Program Files\X2ProXInput y el servicio se registra apuntando a esa
+copia, no a la carpeta original. Una vez completado el PASO 2, la carpeta
+descomprimida puede borrarse o moverse: el servicio seguirá funcionando con
+normalidad en cada inicio del equipo.
+
+Tenga en cuenta que, si borra esa carpeta, perderá los archivos .bat de
+calibración, estado y diagnóstico, que no se copian a Archivos de programa.
+Conserve el zip descargado para poder recuperarlos. La calibración ya
+aplicada sí queda guardada en C:\Program Files\X2ProXInput\X2ProXInput.ini.
+
 Windows puede mostrar el aviso "Windows protegió su PC" (SmartScreen) dado
 que el ejecutable no está firmado digitalmente. Seleccione "Más información"
 y a continuación "Ejecutar de todas formas".
