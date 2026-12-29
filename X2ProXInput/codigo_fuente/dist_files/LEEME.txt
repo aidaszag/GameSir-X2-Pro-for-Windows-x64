@@ -1,5 +1,12 @@
-X2ProXInput 1.1.0 - GameSir X2 Pro como mando de Xbox en Windows
-=================================================================
+X2ProXInput 1.1.0 - GameSir X2 Pro como mando Xbox 360 (XInput) en Windows
+==========================================================================
+
+X2ProXInput es una utilidad para Windows 10/11 x64 que convierte el mando
+GameSir X2 Pro, conectado por USB, en un mando Xbox 360 virtual.
+
+Sobre el nombre: X2ProXInput es la abreviatura del programa, formada por
+X2 Pro (el modelo de mando GameSir) y XInput (la interfaz de mandos de Xbox
+en Windows). No es un nombre descriptivo por sí mismo.
 
 Función: el equipo reconoce el GameSir X2 Pro como un mando "genérico", y
 numerosos juegos solo admiten mandos de Xbox (XInput). Este programa lee el
