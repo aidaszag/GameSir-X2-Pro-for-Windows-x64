@@ -71,6 +71,8 @@ Descargue e instale el controlador desde la página oficial de su autor y **rein
 2. Ejecute **`INSTALAR_SERVICIO.bat`** con doble clic y acepte la solicitud de permisos de administrador.
 3. Al finalizar el proceso, el servicio se inicia automáticamente con Windows, sin interfaz visible.
 
+> **¿Se puede borrar la carpeta desde la que se instaló?** Sí. El instalador copia el programa a `C:\Program Files\X2ProXInput` y registra el servicio apuntando a esa copia, no a la carpeta original. Una vez completado este paso, la carpeta descomprimida puede borrarse o moverse y el servicio seguirá funcionando en cada inicio del equipo. Tenga en cuenta que los archivos `.bat` de calibración, estado y diagnóstico no se copian a Archivos de programa: conserve el zip descargado para poder recuperarlos. La calibración ya aplicada queda guardada en `C:\Program Files\X2ProXInput\X2ProXInput.ini`.
+
 > **SmartScreen:** dado que el ejecutable no está firmado digitalmente, Windows puede mostrar el aviso *"Windows protegió su PC"*. Seleccione **Más información → Ejecutar de todas formas**.
 
 ### Modo ventana (sin instalación)
