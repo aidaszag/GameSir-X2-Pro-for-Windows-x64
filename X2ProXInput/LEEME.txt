@@ -1,0 +1,99 @@
+﻿X2ProXInput 1.1.0 - GameSir X2 Pro como mando de Xbox en Windows
+=================================================================
+
+Qué hace: el portátil ve tu GameSir X2 Pro (conectado por USB-C) como un
+mando "genérico", y muchos juegos solo entienden mandos de Xbox (XInput).
+Este programa lee el X2 Pro y crea un mando de Xbox 360 virtual que sí
+detectan los juegos. Tu mando Xbox Wireless por Bluetooth no se toca.
+
+PASO 1 (solo una vez): instalar el driver ViGEmBus
+--------------------------------------------------
+Si ya te funcionaba X2ProXInput.exe, esto ya lo tienes: salta al PASO 2.
+Si no, descárgalo de la página oficial de su autor (Nefarius), instálalo y
+REINICIA el portátil:
+https://github.com/nefarius/ViGEmBus/releases/download/v1.22.0/ViGEmBus_1.22.0_x64_x86_arm64.exe
+
+PASO 2 (solo una vez): instalarlo como servicio  <-- RECOMENDADO
+---------------------------------------------------------------
+1. Descomprime esta carpeta donde quieras (Descargas, Escritorio...).
+2. Si calibraste antes, copia tu X2ProXInput.ini a esta carpeta (opcional).
+3. Doble clic en INSTALAR_SERVICIO.bat y acepta el permiso de Windows.
+4. Cuando ponga "¡Listo!", ya está: a partir de ahora funciona SOLO cada
+   vez que enciendes el PC, sin ventanas. Conecta el mando y juega.
+   Puedes desconectarlo y reconectarlo cuando quieras.
+
+Windows puede mostrar "Windows protegió su PC" (SmartScreen) porque el
+programa no está firmado. Pulsa "Más información" > "Ejecutar de todas formas".
+
+Comprobar que funciona
+----------------------
+- Doble clic en ESTADO.bat: debe decir "instalado y FUNCIONANDO",
+  "ViGEmBus: instalado" y "GameSir X2 Pro conectado".
+- Tecla Windows + R, escribe  joy.cpl  y Enter. Debe aparecer
+  "Controller (XBOX 360 For Windows)". Propiedades > pulsa botones.
+(Si tu mando Xbox Bluetooth está encendido verás dos mandos Xbox; apágalo
+si el juego coge el que no es.)
+
+Quitarlo
+--------
+Doble clic en DESINSTALAR_SERVICIO.bat. Borra el servicio y sus archivos.
+Después puedes seguir usando X2ProXInput.exe con doble clic como antes.
+
+Sin instalar nada (modo ventana, como la versión 1.0)
+-----------------------------------------------------
+Doble clic en X2ProXInput.exe y deja la ventana abierta mientras juegas.
+Si el servicio está instalado no hace falta (el programa te lo dirá).
+
+Si algún botón no cuadra
+------------------------
+- Doble clic en CALIBRAR.bat y sigue las instrucciones (pulsa A, pulsa B...).
+  Si tu mando no tiene un control, pulsa ESPACIO para saltarlo; al final
+  ENTER para guardar. Con el servicio instalado pide permiso: lo para un
+  momento, guarda la calibración también en el servicio y lo vuelve a arrancar.
+- BORRAR_CALIBRACION.bat vuelve al mapeo por defecto (también en el servicio).
+- Si sigue sin ir: DIAGNOSTICO.bat, pulsa todos los botones cuando lo pida y
+  envía el archivo X2ProXInput_diagnostico.txt que crea.
+
+¿Por qué un servicio y no un "driver" de verdad?
+------------------------------------------------
+Windows 10/11 de 64 bits solo carga drivers de núcleo firmados por
+Microsoft, y esa firma exige un certificado de empresa de pago. Un driver
+sin firmar obliga a activar el "modo de prueba" de Windows, que pone una
+marca de agua y hace que muchos juegos con antitrampas no arranquen.
+Por eso el trabajo de driver lo hace ViGEmBus (que sí está firmado) y
+X2ProXInput funciona como un servicio de Windows: se instala una vez,
+arranca solo con el PC y no se ve. Para ti funciona igual que un driver.
+
+El juego recibe cada pulsación DOS veces (opcional: HidHide)
+------------------------------------------------------------
+Algunos juegos ven a la vez el mando genérico y el Xbox virtual. Para
+ocultar el genérico instala HidHide (también de Nefarius):
+https://github.com/nefarius/HidHide/releases/download/v1.5.230.0/HidHide_1.5.230_x64.exe
+En "HidHide Configuration Client":
+  - pestaña Applications: añade  C:\Program Files\X2ProXInput\X2ProXInput.exe
+    (el del servicio; y también el de esta carpeta si usas el modo ventana).
+    ¡Imprescindible!, si no el programa tampoco verá el mando;
+  - pestaña Devices: marca SOLO el GameSir (no el mando Xbox) y activa
+    "Enable device hiding".
+
+Problemas comunes
+-----------------
+- ESTADO.bat dice "no está instalado el driver ViGEmBus": haz el PASO 1 y
+  reinicia. El servicio lo detecta solo, no hay que reinstalar nada.
+- "Otro programa lo tiene bloqueado": cierra Steam, DS4Windows, reWASD,
+  x360ce, PadForge... o añade el exe a HidHide (ver arriba).
+- El registro del servicio está en C:\ProgramData\X2ProXInput\X2ProXInput.log
+  (ESTADO.bat te enseña las últimas líneas).
+- Vibración: NO soportada.
+
+Archivos
+--------
+INSTALAR_SERVICIO.bat     lo instala para que funcione solo con el PC
+DESINSTALAR_SERVICIO.bat  lo quita
+ESTADO.bat                dice si todo está bien
+X2ProXInput.exe           el programa (doble clic = modo ventana)
+CALIBRAR.bat              calibración guiada (crea X2ProXInput.ini)
+DIAGNOSTICO.bat           crea un informe para enviar
+BORRAR_CALIBRACION.bat    vuelve al mapeo por defecto
+LICENCIAS_TERCEROS.txt    licencias (ViGEmClient, MIT)
+codigo_fuente\            código fuente, pruebas e instrucciones para compilar
